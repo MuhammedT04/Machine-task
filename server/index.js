@@ -6,11 +6,10 @@ import route from './router/user.js'
 dotenv.config();
 
 const port = process.env.PORT || 5000;
-const mongourl = process.env.MONGO_URI;
 
-const app = express(mongourl);
+const app = express();
 mongoose
-  .connect("mongodb://127.0.0.1:27017/cartPage")
+  .connect(process.env.MONGODB)
   .then(() => console.log("mongodb run"))
   .catch((error) => console.log(error));
 
